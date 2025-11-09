@@ -1,0 +1,44 @@
+### Archivo de ejemplo para probar la API
+### Puedes usar este archivo con extensiones como "REST Client" en VS Code
+### O copiar las peticiones a Postman, Insomnia, etc.
+
+### Variables (cambia estas según tu configuración)
+@baseUrl = http://192.168.1.184:3000
+@token = tu-token-jwt-aqui
+
+### 1. Registrar un nuevo usuario
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123",
+  "nombre": "Juan",
+  "apellidoPaterno": "Pérez",
+  "apellidoMaterno": "García",
+  "curp": "PEGJ850101HDFRRN01",
+  "rfc": "PEGJ850101ABC",
+  "telefono": "5551234567"
+}
+
+### 2. Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### 3. Probar desde localhost (misma máquina)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### 4. Acceder a Swagger UI
+GET {{baseUrl}}/api
+
